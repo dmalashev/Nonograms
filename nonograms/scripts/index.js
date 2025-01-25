@@ -25,11 +25,64 @@ background.classList.add('background');
 document.body.append(background);
 
 
+const sheet = document.createElement('div');
+sheet.classList.add('sheet');
+background.append(sheet);
+
+
+const cluesTopContainer = document.createElement('div');
+cluesTopContainer.classList.add('clues-top');
+sheet.append(cluesTopContainer);
+
+for (let cluesColumn of cluesTop) {
+    const columnContainer = document.createElement('div');
+    columnContainer.classList.add('clue-column');
+
+    for (let clue of cluesColumn) {
+        const clueSpan = document.createElement('span');
+        clueSpan.insertAdjacentText('beforeend', clue.toString());
+        columnContainer.append(clueSpan);
+    }
+
+    cluesTopContainer.append(columnContainer);
+
+    if (cluesTop.indexOf(cluesColumn) !== cluesTop.length - 1) {
+        const separator = document.createElement('div');
+        separator.classList.add('vertical-separator');
+        cluesTopContainer.append(separator);
+    }
+}
+
+
+const cluesLeftContainer = document.createElement('div');
+cluesLeftContainer.classList.add('clues-left');
+sheet.append(cluesLeftContainer);
+
+for (let cluesRow of cluesLeft) {
+    const rowContainer = document.createElement('div');
+    rowContainer.classList.add('clue-row');
+
+    for (let clue of cluesRow) {
+        const clueSpan = document.createElement('span');
+        clueSpan.insertAdjacentText('beforeend', clue.toString());
+        rowContainer.append(clueSpan);
+    }
+
+    cluesLeftContainer.append(rowContainer);
+
+    if (cluesLeft.indexOf(cluesRow) !== cluesLeft.length - 1) {
+        const separator = document.createElement('div');
+        separator.classList.add('horizontal-separator');
+        cluesLeftContainer.append(separator);
+    }
+}
+
+
 const canvas = document.createElement('canvas');
 canvas.classList.add('canvas');
 canvas.width = canvasSize;
 canvas.height = canvasSize;
-background.append(canvas);
+sheet.append(canvas);
 
 const ctx = canvas.getContext('2d');
 

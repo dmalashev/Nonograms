@@ -6,6 +6,70 @@
     align-items: center;
 }
 
+.sheet {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    border: 2px solid black;
+    padding: 20px;
+}
+
+.clues-top,
+.clues-left {
+    background-color: wheat;
+    display: flex;
+    justify-content: space-around;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.clues-top {
+    border-left: 3px solid black;
+    border-right: 3px solid black;
+    border-top: 3px solid black;
+    grid-column: 2 / 3;
+    padding: 0 1px;
+}
+
+.clues-left {
+    border-left: 3px solid black;
+    border-top: 3px solid black;
+    border-bottom: 3px solid black;
+    grid-row: 2 / 3;
+    flex-direction: column;
+    padding: 1px 0;
+}
+
+.clue-column,
+.clue-row {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.clue-column {
+    flex-direction: column;
+}
+
+.clue-row {
+    padding: 0 10px;
+}
+
+.vertical-separator {
+    background-color: grey;
+    height: 100%;
+    width: 1px;
+}
+
+.horizontal-separator {
+    background-color: grey;
+    width: 100%;
+    height: 1px;
+}
+
 .canvas {
     border: 3px solid black;
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
 }
