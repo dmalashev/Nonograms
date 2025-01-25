@@ -11,6 +11,12 @@ for (let i = 0; i < cellStateArray.length; i++) {
     cellStateArray[i] = new Array(cellsQuantity).fill(0);;
 }
 
+const cluesTop = [[3, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 3]];
+const cluesLeft = [[5], [1], [5], [1], [5]];
+
+const isSolvedTop = new Array(cellsQuantity).fill(false);
+const isSolvedLeft = new Array(cellsQuantity).fill(false);
+
 
 
 // RENDERING PAGE ELEMENTS
@@ -51,6 +57,80 @@ for (let i = 0; i < cellsQuantity + 1; i++) {
 
 
 // FUNCTIONS
+const checkTop = (indexX) => {
+    let elemCount = 0;
+    let sum = 0;
+
+    for (let i = 0; i < cellsQuantity; i++) {
+        if (cellStateArray[i][indexX] === 1) {
+            sum++;
+        } else {
+            if (sum > 0) {
+                if (sum === cluesTop[indexX][elemCount]) {
+                    sum = 0;
+                    elemCount++;
+                } else {
+                    isSolvedTop[indexX] = false;
+                    return;
+                }
+            }
+        }
+    }
+
+    if (sum > 0) {
+        if (sum === cluesTop[indexX][elemCount]) {
+            elemCount++;
+        } else {
+            isSolvedTop[indexX] = false;
+            return;
+        }
+    }
+
+    if (elemCount === cluesTop[indexX].length) {
+        isSolvedTop[indexX] = true;
+    } else {
+        isSolvedTop[indexX] = false;
+    }
+}
+
+
+const checkLeft = (indexY) => {
+    let elemCount = 0;
+    let sum = 0;
+
+    for (let i = 0; i < cellsQuantity; i++) {
+        if (cellStateArray[indexY][i] === 1) {
+            sum++;
+        } else {
+            if (sum > 0) {
+                if (sum === cluesLeft[indexY][elemCount]) {
+                    sum = 0;
+                    elemCount++;
+                } else {
+                    isSolvedLeft[indexY] = false;
+                    return;
+                }
+            }
+        }
+    }
+
+    if (sum > 0) {
+        if (sum === cluesLeft[indexY][elemCount]) {
+            elemCount++;
+        } else {
+            isSolvedLeft[indexY] = false;
+            return;
+        }
+    }
+
+    if (elemCount === cluesLeft[indexY].length) {
+        isSolvedLeft[indexY] = true;
+    } else {
+        isSolvedLeft[indexY] = false;
+    }
+}
+
+
 const mouseClick = (event) => {
     const indexX = Math.floor((event.pageX - event.target.offsetLeft) / sumWidth);
     const indexY = Math.floor((event.pageY - event.target.offsetTop) / sumWidth);
@@ -71,6 +151,13 @@ const mouseClick = (event) => {
         ctx.beginPath();
         ctx.clearRect(x, y, cellSize, cellSize);
         ctx.closePath();
+    }
+
+    checkTop(indexX);
+    checkLeft(indexY);
+
+    if (!isSolvedTop.includes(false) && !isSolvedLeft.includes(false)) {
+        console.log('WIN!');
     }
 }
 
