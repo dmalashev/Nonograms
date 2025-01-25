@@ -25,6 +25,12 @@ background.classList.add('background');
 document.body.append(background);
 
 
+const messageField = document.createElement('div');
+messageField.classList.add('message-field');
+messageField.insertAdjacentText('beforeend', 'Great! You have solved the nonogram!');
+background.append(messageField);
+
+
 const sheet = document.createElement('div');
 sheet.classList.add('sheet');
 background.append(sheet);
@@ -210,7 +216,8 @@ const mouseClick = (event) => {
     checkLeft(indexY);
 
     if (!isSolvedTop.includes(false) && !isSolvedLeft.includes(false)) {
-        console.log('WIN!');
+        sheet.classList.add('solved');
+        messageField.classList.add('visible');
     }
 }
 

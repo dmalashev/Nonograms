@@ -2,8 +2,25 @@
     width: 100vw;
     height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 30px;
+}
+
+.message-field {
+    font-weight: bold;
+    font-size: 40px;
+    height: 0px;
+    visibility: hidden;
+    opacity: 0;
+    transition: 1s;
+}
+
+.message-field.visible {
+    height: 50px;
+    visibility: visible;
+    opacity: 1;
 }
 
 .sheet {
@@ -12,6 +29,11 @@
     grid-template-rows: auto auto;
     border: 2px solid black;
     padding: 20px;
+    transition: 1s;
+}
+
+.sheet.solved {
+    pointer-events: none;
 }
 
 .clues-top,
