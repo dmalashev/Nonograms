@@ -1,21 +1,24 @@
 // DECLARING VARIABLES
 const cellSize = 50;
 const lineWidth = 1;
-const cellsQuantity = 5;
+let cellsQuantity = 5;
 
-const canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
-const sumWidth = cellSize + lineWidth;
+let canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
+let sumWidth = cellSize + lineWidth;
 
-const cellStateArray = new Array(cellsQuantity);
+let cellStateArray = new Array(cellsQuantity);
 for (let i = 0; i < cellStateArray.length; i++) {
-    cellStateArray[i] = new Array(cellsQuantity).fill(0);;
+    cellStateArray[i] = new Array(cellsQuantity).fill(0);
 }
 
-const cluesTop = [[3, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 3]];
-const cluesLeft = [[5], [1], [5], [1], [5]];
+let cluesTop = [[3, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 3]];
+let cluesLeft = [[5], [1], [5], [1], [5]];
 
-const isSolvedTop = new Array(cellsQuantity).fill(false);
-const isSolvedLeft = new Array(cellsQuantity).fill(false);
+let isSolvedTop = new Array(cellsQuantity).fill(false);
+let isSolvedLeft = new Array(cellsQuantity).fill(false);
+
+let sheet;
+let ctx;
 
 
 
@@ -25,97 +28,41 @@ background.classList.add('background');
 document.body.append(background);
 
 
+const menu = document.createElement('div');
+menu.classList.add('menu');
+background.append(menu);
+
+
+getNonoList();
+
+
 const messageField = document.createElement('div');
 messageField.classList.add('message-field');
 messageField.insertAdjacentText('beforeend', 'Great! You have solved the nonogram!');
 background.append(messageField);
 
 
-const sheet = document.createElement('div');
-sheet.classList.add('sheet');
-background.append(sheet);
-
-
-const cluesTopContainer = document.createElement('div');
-cluesTopContainer.classList.add('clues-top');
-sheet.append(cluesTopContainer);
-
-for (let cluesColumn of cluesTop) {
-    const columnContainer = document.createElement('div');
-    columnContainer.classList.add('clue-column');
-
-    for (let clue of cluesColumn) {
-        const clueSpan = document.createElement('span');
-        clueSpan.insertAdjacentText('beforeend', clue.toString());
-        columnContainer.append(clueSpan);
-    }
-
-    cluesTopContainer.append(columnContainer);
-
-    if (cluesTop.indexOf(cluesColumn) !== cluesTop.length - 1) {
-        const separator = document.createElement('div');
-        separator.classList.add('vertical-separator');
-        cluesTopContainer.append(separator);
-    }
-}
-
-
-const cluesLeftContainer = document.createElement('div');
-cluesLeftContainer.classList.add('clues-left');
-sheet.append(cluesLeftContainer);
-
-for (let cluesRow of cluesLeft) {
-    const rowContainer = document.createElement('div');
-    rowContainer.classList.add('clue-row');
-
-    for (let clue of cluesRow) {
-        const clueSpan = document.createElement('span');
-        clueSpan.insertAdjacentText('beforeend', clue.toString());
-        rowContainer.append(clueSpan);
-    }
-
-    cluesLeftContainer.append(rowContainer);
-
-    if (cluesLeft.indexOf(cluesRow) !== cluesLeft.length - 1) {
-        const separator = document.createElement('div');
-        separator.classList.add('horizontal-separator');
-        cluesLeftContainer.append(separator);
-    }
-}
-
-
-const canvas = document.createElement('canvas');
-canvas.classList.add('canvas');
-canvas.width = canvasSize;
-canvas.height = canvasSize;
-sheet.append(canvas);
-
-const ctx = canvas.getContext('2d');
-
-
-
-// RENDERING CANVAS GRID
-ctx.lineWidth = lineWidth;
-
-for (let i = 0; i < cellsQuantity + 1; i++) {
-    ctx.beginPath();
-    ctx.moveTo(i * sumWidth + lineWidth / 2, 0);
-    ctx.lineTo(i * sumWidth + lineWidth / 2, canvasSize);
-    ctx.strokeStyle = 'grey';
-    ctx.stroke();
-    ctx.closePath();
-
-    ctx.beginPath();
-    ctx.moveTo(0, i * sumWidth + lineWidth / 2);
-    ctx.lineTo(canvasSize, i * sumWidth + lineWidth / 2);
-    ctx.strokeStyle = 'grey';
-    ctx.stroke();
-    ctx.closePath();
-}
-
-
 
 // FUNCTIONS
+function updateVars(size, cluesTopArr, cluesLeftArr) {
+    cellsQuantity = size;
+
+    canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
+    sumWidth = cellSize + lineWidth;
+
+    cellStateArray = new Array(cellsQuantity);
+    for (let i = 0; i < cellStateArray.length; i++) {
+        cellStateArray[i] = new Array(cellsQuantity).fill(0);
+    }
+
+    isSolvedTop = new Array(cellsQuantity).fill(false);
+    isSolvedLeft = new Array(cellsQuantity).fill(false);
+
+    cluesTop = cluesTopArr;
+    cluesLeft = cluesLeftArr;
+}
+
+
 const checkTop = (indexX) => {
     let elemCount = 0;
     let sum = 0;
@@ -222,6 +169,132 @@ const mouseClick = (event) => {
 }
 
 
+async function getNonograms() {
+    const response = await fetch('../data/nonograms.json');
+    const data = await response.json();
+    return data;
+}
 
-// EVENT LISTENERS
-canvas.addEventListener('click', mouseClick);
+
+async function getNonoList() {
+    const nonograms = await getNonograms();
+    
+    for (let nono of nonograms){
+        const selectButton = document.createElement('button');
+        selectButton.classList.add('select-button');
+        selectButton.id = nono.name;
+        selectButton.insertAdjacentText('afterbegin', nono.name);
+        menu.append(selectButton);
+
+        selectButton.addEventListener('click', selectNono);
+    }
+}
+
+
+async function selectNono(event) {
+    const nonograms = await getNonograms();
+
+    let nonoData;
+
+    for (let nono of nonograms) {
+        if (nono.name === event.target.id) {
+            nonoData = nono;
+            break;
+        }
+    }
+
+    updateVars(nonoData.size, nonoData.cluesTop, nonoData.cluesLeft);
+    renderNonogram();
+
+    menu.classList.add('hidden');
+}
+
+
+function renderNonogram() {
+    sheet = document.createElement('div');
+    sheet.classList.add('sheet');
+    background.append(sheet);
+    
+    
+    const cluesTopContainer = document.createElement('div');
+    cluesTopContainer.classList.add('clues-top');
+    sheet.append(cluesTopContainer);
+    
+    for (let cluesColumn of cluesTop) {
+        const columnContainer = document.createElement('div');
+        columnContainer.classList.add('clue-column');
+    
+        for (let clue of cluesColumn) {
+            const clueSpan = document.createElement('span');
+            clueSpan.insertAdjacentText('beforeend', clue.toString());
+            columnContainer.append(clueSpan);
+        }
+    
+        cluesTopContainer.append(columnContainer);
+    
+        if (cluesTop.indexOf(cluesColumn) !== cluesTop.length - 1) {
+            const separator = document.createElement('div');
+            separator.classList.add('vertical-separator');
+            cluesTopContainer.append(separator);
+        }
+    }
+    
+    
+    const cluesLeftContainer = document.createElement('div');
+    cluesLeftContainer.classList.add('clues-left');
+    sheet.append(cluesLeftContainer);
+    
+    for (let cluesRow of cluesLeft) {
+        const rowContainer = document.createElement('div');
+        rowContainer.classList.add('clue-row');
+    
+        for (let clue of cluesRow) {
+            const clueSpan = document.createElement('span');
+            clueSpan.insertAdjacentText('beforeend', clue.toString());
+            rowContainer.append(clueSpan);
+        }
+    
+        cluesLeftContainer.append(rowContainer);
+    
+        if (cluesLeft.indexOf(cluesRow) !== cluesLeft.length - 1) {
+            const separator = document.createElement('div');
+            separator.classList.add('horizontal-separator');
+            cluesLeftContainer.append(separator);
+        }
+    }
+    
+    
+    const canvas = document.createElement('canvas');
+    canvas.classList.add('canvas');
+    canvas.width = canvasSize;
+    canvas.height = canvasSize;
+    sheet.append(canvas);
+    
+    ctx = canvas.getContext('2d');
+    
+    
+    
+    // RENDERING CANVAS GRID
+    ctx.lineWidth = lineWidth;
+    
+    for (let i = 0; i < cellsQuantity + 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * sumWidth + lineWidth / 2, 0);
+        ctx.lineTo(i * sumWidth + lineWidth / 2, canvasSize);
+        ctx.strokeStyle = 'grey';
+        ctx.stroke();
+        ctx.closePath();
+    
+        ctx.beginPath();
+        ctx.moveTo(0, i * sumWidth + lineWidth / 2);
+        ctx.lineTo(canvasSize, i * sumWidth + lineWidth / 2);
+        ctx.strokeStyle = 'grey';
+        ctx.stroke();
+        ctx.closePath();
+    }
+
+
+
+    // EVENT LISTENERS
+    canvas.addEventListener('click', mouseClick);
+}

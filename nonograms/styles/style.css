@@ -8,6 +8,14 @@
     gap: 30px;
 }
 
+.menu {
+    display: block;
+}
+
+.menu.hidden {
+    display: none;
+}
+
 .message-field {
     font-weight: bold;
     font-size: 40px;
