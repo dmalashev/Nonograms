@@ -189,6 +189,19 @@ const mouseClick = (event) => {
     if (!isSolvedTop.includes(false) && !isSolvedLeft.includes(false)) {
         sheet.classList.add('solved');
         messageField.classList.add('visible');
+
+        for (let i = 0; i < cellsQuantity; i++) {
+            for (let j = 0; j < cellsQuantity; j++) {
+                if (cellStateArray[i][j] === -1) {
+                    const x = j * sumWidth + lineWidth;
+                    const y = i * sumWidth + lineWidth;
+
+                    ctx.beginPath();
+                    ctx.clearRect(x, y, cellSize, cellSize);
+                    ctx.closePath();
+                }
+            }
+        }
     }
 }
 
