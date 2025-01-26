@@ -229,26 +229,32 @@ async function getNonoList() {
         selectButton.insertAdjacentText('beforeend', `${nono.size}x${nono.size}`);
         menu.append(selectButton);
 
-        selectButton.addEventListener('click', selectNono);
+        selectButton.addEventListener('click', (event) => {
+            if (event.target.nodeName === 'SPAN') {
+                selectNono(event.target.parentNode);
+            } else {
+                selectNono(event.target);
+            }
+        });
     }
 }
 
 
-async function selectNono(event) {
+async function selectNono(eventTarget) {
     const nonograms = await getNonograms();
 
     let nonoData;
 
     for (let nono of nonograms) {
-        if (nono.name === event.target.id) {
+        if (nono.name === eventTarget.id) {
             nonoData = nono;
             break;
         }
     }
-
+   
     updateVars(nonoData.size, nonoData.cluesTop, nonoData.cluesLeft);
     renderNonogram();
-
+        
     menu.classList.add('hidden');
 }
 
