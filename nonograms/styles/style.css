@@ -9,11 +9,39 @@
 }
 
 .menu {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .menu.hidden {
     display: none;
+}
+
+.select-button {
+    background-color: wheat;
+    padding: 10px 20px;
+    text-transform: capitalize;
+    border: 1px solid black;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.select-button:hover {
+    background-color: color-mix(in oklab, wheat 93%, black 7%);
+}
+
+.select-button:active {
+    background-color: color-mix(in oklab, wheat 83%, black 17%);
+}
+
+.button-name {
+    font-size: 30px;
+    font-weight: bold;
 }
 
 .message-field {

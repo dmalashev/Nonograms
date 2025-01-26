@@ -220,7 +220,13 @@ async function getNonoList() {
         const selectButton = document.createElement('button');
         selectButton.classList.add('select-button');
         selectButton.id = nono.name;
-        selectButton.insertAdjacentText('afterbegin', nono.name);
+
+        buttonName = document.createElement('span');
+        buttonName.classList.add('button-name');
+        buttonName.insertAdjacentText('afterbegin', nono.name);
+        selectButton.append(buttonName);
+        
+        selectButton.insertAdjacentText('beforeend', `${nono.size}x${nono.size}`);
         menu.append(selectButton);
 
         selectButton.addEventListener('click', selectNono);
