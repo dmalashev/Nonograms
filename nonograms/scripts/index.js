@@ -144,19 +144,43 @@ const mouseClick = (event) => {
     const x = indexX * sumWidth + lineWidth;
     const y = indexY * sumWidth + lineWidth;
 
-    if (cellStateArray[indexY][indexX] === 0) {
-        cellStateArray[indexY][indexX] = 1;
+    if (event.button === 0) {
+        if (cellStateArray[indexY][indexX] === 1) {
+            cellStateArray[indexY][indexX] = 0;
 
-        ctx.beginPath();
-        ctx.fillStyle = 'black';
-        ctx.fillRect(x, y, cellSize, cellSize);
-        ctx.closePath();
-    } else {
-        cellStateArray[indexY][indexX] = 0;
+            ctx.beginPath();
+            ctx.clearRect(x, y, cellSize, cellSize);
+            ctx.closePath();
+        } else {
+            cellStateArray[indexY][indexX] = 1;
 
+            ctx.beginPath();
+            ctx.fillStyle = 'black';
+            ctx.fillRect(x, y, cellSize, cellSize);
+            ctx.closePath();
+        }
+    }
+
+    if (event.button === 2) {
         ctx.beginPath();
         ctx.clearRect(x, y, cellSize, cellSize);
         ctx.closePath();
+
+        if (cellStateArray[indexY][indexX] === -1) {
+            cellStateArray[indexY][indexX] = 0;
+        } else {
+            cellStateArray[indexY][indexX] = -1;
+
+            ctx.beginPath();
+            ctx.moveTo(x + 5, y + 5);
+            ctx.lineTo(x + 50 - 5, y + 50 - 5);
+            ctx.moveTo(x + 50 - 5, y + 5);
+            ctx.lineTo(x + 5, y + 50 - 5);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'black';
+            ctx.stroke();
+            ctx.closePath();
+        }
     }
 
     checkTop(indexX);
@@ -296,5 +320,6 @@ function renderNonogram() {
 
 
     // EVENT LISTENERS
-    canvas.addEventListener('click', mouseClick);
+    canvas.addEventListener('mousedown', mouseClick);
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault())
 }
