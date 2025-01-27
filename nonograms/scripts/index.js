@@ -207,7 +207,7 @@ const mouseClick = (event) => {
 
 
 async function getNonograms() {
-    const response = await fetch('../data/nonograms.json');
+    const response = await fetch('./data/nonograms.json');
     const data = await response.json();
     return data;
 }
