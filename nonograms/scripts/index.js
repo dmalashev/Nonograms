@@ -30,7 +30,12 @@ document.body.append(background);
 
 const menu = document.createElement('div');
 menu.classList.add('menu');
-background.append(menu);
+document.body.append(menu);
+
+
+const menuButtonsContainer = document.createElement('div');
+menuButtonsContainer.classList.add('menu-buttons-container');
+menu.append(menuButtonsContainer);
 
 
 getNonoList();
@@ -75,6 +80,10 @@ const messageField = document.createElement('div');
 messageField.classList.add('message-field');
 messageField.insertAdjacentText('beforeend', 'Great! You have solved the nonogram!');
 background.append(messageField);
+
+sheet = document.createElement('div');
+sheet.classList.add('sheet');
+background.append(sheet);
 
 
 
@@ -263,7 +272,7 @@ async function getNonoList() {
         selectButton.append(buttonName);
         
         selectButton.insertAdjacentText('beforeend', `${nono.size}x${nono.size}`);
-        menu.append(selectButton);
+        menuButtonsContainer.append(selectButton);
 
         selectButton.addEventListener('click', (event) => {
             if (event.target.nodeName === 'SPAN') {
@@ -288,6 +297,7 @@ async function selectNono(eventTarget) {
         }
     }
    
+    sheet.innerHTML = '';
     updateVars(nonoData.size, nonoData.cluesTop, nonoData.cluesLeft);
     renderNonogram();
         
@@ -297,11 +307,6 @@ async function selectNono(eventTarget) {
 
 
 function renderNonogram() {
-    sheet = document.createElement('div');
-    sheet.classList.add('sheet');
-    background.append(sheet);
-    
-    
     const cluesTopContainer = document.createElement('div');
     cluesTopContainer.classList.add('clues-top');
     sheet.append(cluesTopContainer);
@@ -419,3 +424,7 @@ sideBarButton.addEventListener('click', () => {
 
 
 restartButton.addEventListener('click', restartNono);
+toMenuButton.addEventListener('click', () => {
+    menu.classList.remove('hidden');
+    sideBarContainer.classList.add('hidden');
+})
