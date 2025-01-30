@@ -53,6 +53,24 @@ sideBarButton.insertAdjacentText('afterbegin', 'Menu');
 header.append(sideBarButton);
 
 
+const sideBarContainer = document.createElement('div');
+sideBarContainer.classList.add('sidebar-container');
+sideBarContainer.classList.add('hidden');
+background.append(sideBarContainer);
+
+
+const restartButton = document.createElement('button');
+restartButton.classList.add('sidebar-item');
+restartButton.insertAdjacentText('afterbegin', 'Restart');
+sideBarContainer.append(restartButton);
+
+
+const toMenuButton = document.createElement('button');
+toMenuButton.classList.add('sidebar-item');
+toMenuButton.insertAdjacentText('afterbegin', 'Back to Menu');
+sideBarContainer.append(toMenuButton);
+
+
 const messageField = document.createElement('div');
 messageField.classList.add('message-field');
 messageField.insertAdjacentText('beforeend', 'Great! You have solved the nonogram!');
@@ -365,3 +383,10 @@ function renderNonogram() {
     canvas.addEventListener('mousedown', mouseClick);
     canvas.addEventListener('contextmenu', (event) => event.preventDefault())
 }
+
+
+
+// EVENT LISTENERS
+sideBarButton.addEventListener('click', () => {
+    sideBarContainer.classList.toggle('hidden');
+});
