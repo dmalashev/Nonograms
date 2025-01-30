@@ -112,6 +112,11 @@
     background-color: color-mix(in oklab, wheat 83%, black 17%);
 }
 
+.sidebar-item:disabled {
+    background-color: color-mix(in oklab, wheat 50%, grey 50%);
+    pointer-events: none;
+}
+
 .message-field {
     font-weight: bold;
     font-size: 40px;

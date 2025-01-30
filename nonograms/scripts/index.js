@@ -224,6 +224,7 @@ const mouseClick = (event) => {
     if (!isSolvedTop.includes(false) && !isSolvedLeft.includes(false)) {
         sheet.classList.add('solved');
         messageField.classList.add('visible');
+        restartButton.disabled = true;
 
         for (let i = 0; i < cellsQuantity; i++) {
             for (let j = 0; j < cellsQuantity; j++) {
@@ -291,6 +292,7 @@ async function selectNono(eventTarget) {
     renderNonogram();
         
     menu.classList.add('hidden');
+    restartButton.disabled = false;
 }
 
 
@@ -385,8 +387,35 @@ function renderNonogram() {
 }
 
 
+const restartNono = () => {
+    for (let i = 0; i < cellsQuantity; i++) {
+        for (let j = 0; j < cellsQuantity; j++) {
+            if (cellStateArray[i][j] !== 0) {
+                const x = j * sumWidth + lineWidth;
+                const y = i * sumWidth + lineWidth;
+
+                ctx.beginPath();
+                ctx.clearRect(x, y, cellSize, cellSize);
+                ctx.closePath();
+            }
+        }
+    }
+
+    cellStateArray = new Array(cellsQuantity);
+    for (let i = 0; i < cellStateArray.length; i++) {
+        cellStateArray[i] = new Array(cellsQuantity).fill(0);
+    }
+
+    isSolvedTop = new Array(cellsQuantity).fill(false);
+    isSolvedLeft = new Array(cellsQuantity).fill(false);
+}
+
+
 
 // EVENT LISTENERS
 sideBarButton.addEventListener('click', () => {
     sideBarContainer.classList.toggle('hidden');
 });
+
+
+restartButton.addEventListener('click', restartNono);
