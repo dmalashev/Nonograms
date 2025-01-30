@@ -6,6 +6,7 @@
     justify-content: center;
     align-items: center;
     gap: 30px;
+    position: relative;
 }
 
 .menu {
@@ -42,6 +43,36 @@
 .button-name {
     font-size: 30px;
     font-weight: bold;
+}
+
+.header {
+    background-color: black;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 50px;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 50px;
+}
+
+.sidebar-button {
+    color: white;
+    background-color: black;
+    font-size: 30px;
+    padding: 5px 10px;
+    border: 2px solid black;
+}
+
+.sidebar-button:hover {
+    border-color: white;
 }
 
 .message-field {

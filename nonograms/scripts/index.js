@@ -36,6 +36,23 @@ background.append(menu);
 getNonoList();
 
 
+const header = document.createElement('header');
+header.classList.add('header');
+background.append(header);
+
+
+const logo = document.createElement('div');
+logo.classList.add('logo');
+logo.insertAdjacentText('afterbegin', 'Nonograms');
+header.append(logo);
+
+
+const sideBarButton = document.createElement('button');
+sideBarButton.classList.add('sidebar-button');
+sideBarButton.insertAdjacentText('afterbegin', 'Menu');
+header.append(sideBarButton);
+
+
 const messageField = document.createElement('div');
 messageField.classList.add('message-field');
 messageField.insertAdjacentText('beforeend', 'Great! You have solved the nonogram!');
