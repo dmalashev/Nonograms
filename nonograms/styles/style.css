@@ -66,7 +66,7 @@
     left: 0;
     width: 100%;
     display: flex;
-    justify-content: space-between;
+    justify-content: end;
     align-items: center;
     padding: 10px 50px;
     z-index: 2;
@@ -76,6 +76,15 @@
     color: white;
     font-weight: bold;
     font-size: 50px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.logo.light {
+    color: black;
 }
 
 .sidebar-button {

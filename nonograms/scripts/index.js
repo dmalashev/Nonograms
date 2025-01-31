@@ -38,6 +38,13 @@ menu.classList.add('menu');
 document.body.append(menu);
 
 
+const menuLogo = document.createElement('div');
+menuLogo.classList.add('logo');
+menuLogo.classList.add('light');
+menuLogo.insertAdjacentText('afterbegin', 'Nonograms');
+menu.append(menuLogo);
+
+
 const menuButtonsContainer = document.createElement('div');
 menuButtonsContainer.classList.add('menu-buttons-container');
 menu.append(menuButtonsContainer);
