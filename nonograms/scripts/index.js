@@ -20,6 +20,9 @@ let isSolvedLeft = new Array(cellsQuantity).fill(false);
 let sheet;
 let ctx;
 
+let startTime;
+let isGameOn = false;
+
 
 
 // RENDERING PAGE ELEMENTS
@@ -76,9 +79,14 @@ toMenuButton.insertAdjacentText('afterbegin', 'Back to Menu');
 sideBarContainer.append(toMenuButton);
 
 
+const timeField = document.createElement('div');
+timeField.classList.add('time-field');
+timeField.insertAdjacentText('afterbegin', 'Time: 00:00');
+background.append(timeField);
+
+
 const messageField = document.createElement('div');
 messageField.classList.add('message-field');
-messageField.insertAdjacentText('beforeend', 'Great! You have solved the nonogram!');
 background.append(messageField);
 
 sheet = document.createElement('div');
@@ -182,6 +190,13 @@ const checkLeft = (indexY) => {
 
 
 const mouseClick = (event) => {
+    if (!isGameOn) {
+        startTime = new Date();
+        isGameOn = true;
+        updateTimeField();
+    }
+
+
     const indexX = Math.floor((event.pageX - event.target.offsetLeft) / sumWidth);
     const indexY = Math.floor((event.pageY - event.target.offsetTop) / sumWidth);
 
@@ -231,7 +246,15 @@ const mouseClick = (event) => {
     checkLeft(indexY);
 
     if (!isSolvedTop.includes(false) && !isSolvedLeft.includes(false)) {
+        isGameOn = false;
+
+        const endTime = new Date();
+        const duration = Math.floor((endTime - startTime) / 1000);
+
+        messageField.innerHTML = `Great! You have solved the nonogram in ${duration} seconds!`;
+
         sheet.classList.add('solved');
+        timeField.classList.add('hidden');
         messageField.classList.add('visible');
         restartButton.disabled = true;
 
@@ -303,6 +326,9 @@ async function selectNono(eventTarget) {
         
     menu.classList.add('hidden');
     restartButton.disabled = false;
+
+    timeField.classList.remove('hidden');
+    messageField.classList.remove('visible');
 }
 
 
@@ -413,6 +439,18 @@ const restartNono = () => {
 
     isSolvedTop = new Array(cellsQuantity).fill(false);
     isSolvedLeft = new Array(cellsQuantity).fill(false);
+}
+
+
+function updateTimeField() {
+    const currentTime = new Date();
+    const durationSec = Math.floor((currentTime - startTime) / 1000);
+    const durationMillSec = Math.floor(((currentTime - startTime) - durationSec * 1000) / 10);
+
+    timeField.innerHTML = `Time: ${durationSec.toString().padStart(2, '0')}:${durationMillSec.toString().padStart(2, '0')}`;
+    if (isGameOn) {
+        requestAnimationFrame(updateTimeField);
+    }
 }
 
 
