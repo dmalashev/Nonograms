@@ -326,9 +326,12 @@ async function selectNono(eventTarget) {
         
     menu.classList.add('hidden');
     restartButton.disabled = false;
-
+    
+    
+    timeField.innerHTML = 'Time: 00:00';
     timeField.classList.remove('hidden');
-    messageField.classList.remove('visible');
+
+    sheet.classList.remove('solved');
 }
 
 
@@ -465,4 +468,6 @@ restartButton.addEventListener('click', restartNono);
 toMenuButton.addEventListener('click', () => {
     menu.classList.remove('hidden');
     sideBarContainer.classList.add('hidden');
+    messageField.classList.remove('visible');
+    isGameOn = false;
 })
