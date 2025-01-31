@@ -17,6 +17,8 @@ let cluesLeft = [[5], [1], [5], [1], [5]];
 let isSolvedTop = new Array(cellsQuantity).fill(false);
 let isSolvedLeft = new Array(cellsQuantity).fill(false);
 
+let nonoName;
+
 let sheet;
 let ctx;
 
@@ -96,8 +98,10 @@ background.append(sheet);
 
 
 // FUNCTIONS
-function updateVars(size, cluesTopArr, cluesLeftArr) {
+function updateVars(size, name, cluesTopArr, cluesLeftArr) {
     cellsQuantity = size;
+
+    nonoName = name;
 
     canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
     sumWidth = cellSize + lineWidth;
@@ -321,7 +325,7 @@ async function selectNono(eventTarget) {
     }
    
     sheet.innerHTML = '';
-    updateVars(nonoData.size, nonoData.cluesTop, nonoData.cluesLeft);
+    updateVars(nonoData.size, nonoData.name, nonoData.cluesTop, nonoData.cluesLeft);
     renderNonogram();
         
     menu.classList.add('hidden');
@@ -389,6 +393,7 @@ function renderNonogram() {
     canvas.width = canvasSize;
     canvas.height = canvasSize;
     sheet.append(canvas);
+    sheet.append(nonoName);
     
     ctx = canvas.getContext('2d');
     

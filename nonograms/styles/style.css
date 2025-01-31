@@ -166,6 +166,9 @@
     grid-template-rows: auto auto;
     border: 2px solid black;
     padding: 20px;
+    text-transform: capitalize;
+    font-weight: bold;
+    font-size: 16px;
     transition: 1s;
 }
 
