@@ -25,6 +25,8 @@ let ctx;
 let startTime;
 let isGameOn = false;
 
+const sound = new Audio();
+
 
 
 // RENDERING PAGE ELEMENTS
@@ -200,7 +202,7 @@ const checkLeft = (indexY) => {
 }
 
 
-const mouseClick = (event) => {
+const mouseClick = async (event) => {
     if (!isGameOn) {
         startTime = new Date();
         isGameOn = true;
@@ -221,6 +223,8 @@ const mouseClick = (event) => {
             ctx.beginPath();
             ctx.clearRect(x, y, cellSize, cellSize);
             ctx.closePath();
+
+            await playSound('clear');
         } else {
             cellStateArray[indexY][indexX] = 1;
 
@@ -228,6 +232,8 @@ const mouseClick = (event) => {
             ctx.fillStyle = 'black';
             ctx.fillRect(x, y, cellSize, cellSize);
             ctx.closePath();
+
+            await playSound('fill');
         }
     }
 
@@ -238,6 +244,8 @@ const mouseClick = (event) => {
 
         if (cellStateArray[indexY][indexX] === -1) {
             cellStateArray[indexY][indexX] = 0;
+
+            await playSound('clear');
         } else {
             cellStateArray[indexY][indexX] = -1;
 
@@ -250,6 +258,8 @@ const mouseClick = (event) => {
             ctx.strokeStyle = 'black';
             ctx.stroke();
             ctx.closePath();
+
+            await playSound('cross');
         }
     }
 
@@ -281,6 +291,8 @@ const mouseClick = (event) => {
                 }
             }
         }
+
+        await playSound('gong');
     }
 }
 
@@ -466,6 +478,12 @@ function updateTimeField() {
     if (isGameOn) {
         requestAnimationFrame(updateTimeField);
     }
+}
+
+
+async function playSound(soundName) {
+    sound.src = `./sounds/${soundName}.mp3`;
+    await sound.play();
 }
 
 
