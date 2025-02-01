@@ -59,6 +59,24 @@
     font-weight: bold;
 }
 
+.continue-button {
+    font-size: 30px;
+    font-weight: bold;
+    background-color: rgb(250, 200, 100);
+}
+
+.continue-button:hover {
+    background-color: color-mix(in oklab, rgb(250, 200, 100) 93%, black 7%);
+}
+
+.continue-button:active {
+    background-color: color-mix(in oklab, rgb(250, 200, 100) 83%, black 17%);
+}
+
+.continue-button.hidden {
+    display: none;
+}
+
 .header {
     background-color: black;
     position: absolute;

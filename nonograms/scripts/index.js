@@ -23,9 +23,13 @@ let sheet;
 let ctx;
 
 let startTime;
+let initialTime = 0;
+
 let isGameOn = false;
 
 const sound = new Audio();
+
+let isSave = false;
 
 
 
@@ -50,6 +54,19 @@ menu.append(menuLogo);
 const menuButtonsContainer = document.createElement('div');
 menuButtonsContainer.classList.add('menu-buttons-container');
 menu.append(menuButtonsContainer);
+
+
+const continueButton = document.createElement('button');
+continueButton.classList.add('select-button');
+continueButton.classList.add('continue-button');
+continueButton.insertAdjacentText('afterbegin', 'Continue saved game');   
+menuButtonsContainer.append(continueButton);
+
+if (window.localStorage.getItem('NONO_savedGame') === null) {
+    continueButton.classList.add('hidden');
+} else {
+    continueButton.classList.remove('hidden');
+}
 
 
 getNonoList();
@@ -131,6 +148,10 @@ function updateVars(size, name, cluesTopArr, cluesLeftArr) {
 
     cluesTop = cluesTopArr;
     cluesLeft = cluesLeftArr;
+
+    initialTime = 0;
+
+    isSave = false;
 }
 
 
@@ -276,7 +297,7 @@ const mouseClick = async (event) => {
         isGameOn = false;
 
         const endTime = new Date();
-        const duration = Math.floor((endTime - startTime) / 1000);
+        const duration = Math.floor((endTime - startTime + initialTime) / 1000);
 
         messageField.innerHTML = `Great! You have solved the nonogram in ${duration} seconds!`;
 
@@ -300,6 +321,11 @@ const mouseClick = async (event) => {
         }
 
         await playSound('gong');
+
+        if (isSave) {
+            window.localStorage.removeItem('NONO_savedGame');
+            continueButton.classList.add('hidden');
+        }
     }
 }
 
@@ -329,22 +355,22 @@ async function getNonoList() {
 
         selectButton.addEventListener('click', (event) => {
             if (event.target.nodeName === 'SPAN') {
-                selectNono(event.target.parentNode);
+                selectNono(event.target.parentNode.id);
             } else {
-                selectNono(event.target);
+                selectNono(event.target.id);
             }
         });
     }
 }
 
 
-async function selectNono(eventTarget) {
+async function selectNono(nonoName) {
     const nonograms = await getNonograms();
 
     let nonoData;
 
     for (let nono of nonograms) {
-        if (nono.name === eventTarget.id) {
+        if (nono.name === nonoName) {
             nonoData = nono;
             break;
         }
@@ -355,6 +381,7 @@ async function selectNono(eventTarget) {
     renderNonogram();
         
     menu.classList.add('hidden');
+    saveButton.disabled = false;
     restartButton.disabled = false;
     
     
@@ -473,13 +500,17 @@ const restartNono = () => {
 
     isSolvedTop = new Array(cellsQuantity).fill(false);
     isSolvedLeft = new Array(cellsQuantity).fill(false);
+
+    initialTime = 0;
+
+    isSave = false;
 }
 
 
 function updateTimeField() {
     const currentTime = new Date();
-    const durationSec = Math.floor((currentTime - startTime) / 1000);
-    const durationMillSec = Math.floor(((currentTime - startTime) - durationSec * 1000) / 10);
+    const durationSec = Math.floor((currentTime - startTime + initialTime) / 1000);
+    const durationMillSec = Math.floor(((currentTime - startTime + initialTime) - durationSec * 1000) / 10);
 
     timeField.innerHTML = `Time: ${durationSec.toString().padStart(2, '0')}:${durationMillSec.toString().padStart(2, '0')}`;
     if (isGameOn) {
@@ -511,7 +542,59 @@ function saveGame() {
     }
     
     window.localStorage.setItem('NONO_savedGame', JSON.stringify(gameData));
-    console.log(window.localStorage.getItem('NONO_savedGame'));
+
+    continueButton.classList.remove('hidden');
+
+    isSave = true;
+}
+
+
+async function loadGame() {
+    const savedGameData = window.localStorage.getItem('NONO_savedGame');
+    const gameData = JSON.parse(savedGameData);
+    
+    await selectNono(gameData.nonoName);
+
+    cellStateArray = gameData.cellStateArray;
+
+    for (let i = 0; i < cellsQuantity; i++) {
+        for (let j = 0; j < cellsQuantity; j++) {
+            if (cellStateArray[i][j] !== 0) {
+                const x = j * sumWidth + lineWidth;
+                const y = i * sumWidth + lineWidth;
+
+                if (cellStateArray[i][j] === 1) {
+                    ctx.beginPath();
+                    ctx.fillStyle = 'black';
+                    ctx.fillRect(x, y, cellSize, cellSize);
+                    ctx.closePath();
+                }
+
+                if (cellStateArray[i][j] === -1) {
+                    ctx.beginPath();
+                    ctx.moveTo(x + 5, y + 5);
+                    ctx.lineTo(x + 50 - 5, y + 50 - 5);
+                    ctx.moveTo(x + 50 - 5, y + 5);
+                    ctx.lineTo(x + 5, y + 50 - 5);
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = 'black';
+                    ctx.stroke();
+                    ctx.closePath();
+                }
+
+                checkTop(j);
+                checkLeft(i);
+            }
+        }
+    }
+
+    const durationSec = Math.floor(gameData.time / 1000);
+    const durationMillSec = Math.floor((gameData.time - durationSec * 1000) / 10);
+    timeField.innerHTML = `Time: ${durationSec.toString().padStart(2, '0')}:${durationMillSec.toString().padStart(2, '0')}`;
+
+    initialTime = gameData.time;
+
+    isSave = true;
 }
 
 
@@ -530,3 +613,5 @@ toMenuButton.addEventListener('click', () => {
     messageField.classList.remove('visible');
     isGameOn = false;
 })
+
+continueButton.addEventListener('click', loadGame);
