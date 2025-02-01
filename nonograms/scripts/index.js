@@ -78,6 +78,12 @@ sideBarContainer.classList.add('hidden');
 background.append(sideBarContainer);
 
 
+const saveButton = document.createElement('button');
+saveButton.classList.add('sidebar-item');
+saveButton.insertAdjacentText('afterbegin', 'Save game');
+sideBarContainer.append(saveButton);
+
+
 const restartButton = document.createElement('button');
 restartButton.classList.add('sidebar-item');
 restartButton.insertAdjacentText('afterbegin', 'Restart');
@@ -277,6 +283,7 @@ const mouseClick = async (event) => {
         sheet.classList.add('solved');
         timeField.classList.add('hidden');
         messageField.classList.add('visible');
+        saveButton.disabled = true;
         restartButton.disabled = true;
 
         for (let i = 0; i < cellsQuantity; i++) {
@@ -487,12 +494,34 @@ async function playSound(soundName) {
 }
 
 
+function saveGame() {
+    let time;
+
+    if (startTime) {
+        const currentTime = new Date();
+        time = currentTime - startTime;
+    } else {
+        time = 0;
+    }
+
+    const gameData = {
+        nonoName: nonoName,
+        cellStateArray: cellStateArray,
+        time: time
+    }
+    
+    window.localStorage.setItem('NONO_savedGame', JSON.stringify(gameData));
+    console.log(window.localStorage.getItem('NONO_savedGame'));
+}
+
+
 
 // EVENT LISTENERS
 sideBarButton.addEventListener('click', () => {
     sideBarContainer.classList.toggle('hidden');
 });
 
+saveButton.addEventListener('click', saveGame);
 
 restartButton.addEventListener('click', restartNono);
 toMenuButton.addEventListener('click', () => {
