@@ -1,6 +1,7 @@
 // DECLARING VARIABLES
 const cellSize = 50;
 const lineWidth = 1;
+const lineWidthBold = 3;
 let cellsQuantity = 5;
 
 let canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
@@ -471,6 +472,24 @@ function renderNonogram() {
         ctx.closePath();
     }
 
+
+    ctx.lineWidth = lineWidthBold;
+
+    for (let i = 5; i < cellsQuantity; i += 5) {
+        ctx.beginPath();
+        ctx.moveTo(i * sumWidth + lineWidth / 2, 0);
+        ctx.lineTo(i * sumWidth + lineWidth / 2, canvasSize);
+        ctx.strokeStyle = 'black';
+        ctx.stroke();
+        ctx.closePath();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i * sumWidth + lineWidth / 2);
+        ctx.lineTo(canvasSize, i * sumWidth + lineWidth / 2);
+        ctx.strokeStyle = 'black';
+        ctx.stroke();
+        ctx.closePath();
+    }
 
 
     // EVENT LISTENERS

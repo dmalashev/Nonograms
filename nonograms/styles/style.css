@@ -235,6 +235,7 @@
     justify-content: end;
     align-items: center;
     flex-grow: 1;
+    flex-basis: 0;
 }
 
 .clue-column {
@@ -252,10 +253,24 @@
     width: 1px;
 }
 
+:nth-child(5n of .vertical-separator) {
+    background-color: black;
+    width: 3px;
+    margin-left: -1px;
+    margin-right: -1px;
+}
+
 .horizontal-separator {
     background-color: grey;
     width: 100%;
     height: 1px;
+}
+
+:nth-child(5n of .horizontal-separator) {
+    background-color: black;
+    height: 3px;
+    margin-top: -1px;
+    margin-bottom: -1px;
 }
 
 .canvas {
