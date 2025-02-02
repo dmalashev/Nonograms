@@ -59,6 +59,33 @@ continueButton.insertAdjacentText('afterbegin', 'Continue saved game');
 menu.append(continueButton);
 
 
+const levelButtonsContainer = document.createElement('div');
+levelButtonsContainer.classList.add('level-buttons-container');
+menu.append(levelButtonsContainer);
+
+
+const levelButtons = [];
+
+const makeLevelButtons = (text, id) => {
+    const button = document.createElement('button');
+    button.classList.add('level-button');
+    button.insertAdjacentText('afterbegin', text);
+    button.id = id;
+    levelButtonsContainer.append(button);
+
+    button.addEventListener('click', selectLevel);
+
+    levelButtons.push(button);
+}
+
+makeLevelButtons('all', 'all');
+makeLevelButtons('easy (5x5)', 'easy');
+makeLevelButtons('medium (10x10)', 'medium');
+makeLevelButtons('hard (15x15)', 'hard');
+
+levelButtons[0].classList.add('active');
+
+
 const menuButtonsContainer = document.createElement('div');
 menuButtonsContainer.classList.add('menu-buttons-container');
 menu.append(menuButtonsContainer);
@@ -339,29 +366,31 @@ async function getNonograms() {
 }
 
 
-async function getNonoList() {
+async function getNonoList(size) {
     const nonograms = await getNonograms();
     
     for (let nono of nonograms){
-        const selectButton = document.createElement('button');
-        selectButton.classList.add('select-button');
-        selectButton.id = nono.name;
-
-        buttonName = document.createElement('span');
-        buttonName.classList.add('button-name');
-        buttonName.insertAdjacentText('afterbegin', nono.name);
-        selectButton.append(buttonName);
-        
-        selectButton.insertAdjacentText('beforeend', `${nono.size}x${nono.size}`);
-        menuButtonsContainer.append(selectButton);
-
-        selectButton.addEventListener('click', (event) => {
-            if (event.target.nodeName === 'SPAN') {
-                selectNono(event.target.parentNode.id);
-            } else {
-                selectNono(event.target.id);
-            }
-        });
+        if (nono.size === size || size === undefined) {
+            const selectButton = document.createElement('button');
+            selectButton.classList.add('select-button');
+            selectButton.id = nono.name;
+    
+            buttonName = document.createElement('span');
+            buttonName.classList.add('button-name');
+            buttonName.insertAdjacentText('afterbegin', nono.name);
+            selectButton.append(buttonName);
+            
+            selectButton.insertAdjacentText('beforeend', `${nono.size}x${nono.size}`);
+            menuButtonsContainer.append(selectButton);
+    
+            selectButton.addEventListener('click', (event) => {
+                if (event.target.nodeName === 'SPAN') {
+                    selectNono(event.target.parentNode.id);
+                } else {
+                    selectNono(event.target.id);
+                }
+            });
+        }
     }
 }
 
@@ -615,6 +644,35 @@ async function loadGame() {
     initialTime = gameData.time;
 
     isSave = true;
+}
+
+
+function selectLevel(event) {
+    for (let button of levelButtons) {
+        button.classList.remove('active');
+    }
+
+    event.target.classList.add('active');
+
+    menuButtonsContainer.innerHTML = '';
+
+    switch (event.target.id) {
+        case 'easy':
+            getNonoList(5);
+            break;
+    
+        case 'medium':
+            getNonoList(10);
+            break;
+
+        case 'hard':
+            getNonoList(15);
+            break;
+
+        default:
+            getNonoList();
+            break;
+    }
 }
 
 
