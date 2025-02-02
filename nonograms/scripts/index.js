@@ -52,16 +52,17 @@ menuLogo.insertAdjacentText('afterbegin', 'Nonograms');
 menu.append(menuLogo);
 
 
-const menuButtonsContainer = document.createElement('div');
-menuButtonsContainer.classList.add('menu-buttons-container');
-menu.append(menuButtonsContainer);
-
-
 const continueButton = document.createElement('button');
 continueButton.classList.add('select-button');
 continueButton.classList.add('continue-button');
 continueButton.insertAdjacentText('afterbegin', 'Continue saved game');   
-menuButtonsContainer.append(continueButton);
+menu.append(continueButton);
+
+
+const menuButtonsContainer = document.createElement('div');
+menuButtonsContainer.classList.add('menu-buttons-container');
+menu.append(menuButtonsContainer);
+
 
 if (window.localStorage.getItem('NONO_savedGame') === null) {
     continueButton.classList.add('hidden');
