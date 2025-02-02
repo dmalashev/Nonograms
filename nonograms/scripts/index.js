@@ -249,7 +249,7 @@ const mouseClick = async (event) => {
             cellStateArray[indexY][indexX] = 0;
 
             ctx.beginPath();
-            ctx.clearRect(x, y, cellSize, cellSize);
+            ctx.clearRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
             ctx.closePath();
 
             await playSound('clear');
@@ -258,7 +258,7 @@ const mouseClick = async (event) => {
 
             ctx.beginPath();
             ctx.fillStyle = 'black';
-            ctx.fillRect(x, y, cellSize, cellSize);
+            ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
             ctx.closePath();
 
             await playSound('fill');
@@ -267,7 +267,7 @@ const mouseClick = async (event) => {
 
     if (event.button === 2) {
         ctx.beginPath();
-        ctx.clearRect(x, y, cellSize, cellSize);
+        ctx.clearRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
         ctx.closePath();
 
         if (cellStateArray[indexY][indexX] === -1) {
@@ -315,7 +315,7 @@ const mouseClick = async (event) => {
                     const y = i * sumWidth + lineWidth;
 
                     ctx.beginPath();
-                    ctx.clearRect(x, y, cellSize, cellSize);
+                    ctx.clearRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
                     ctx.closePath();
                 }
             }
@@ -506,7 +506,7 @@ const restartNono = () => {
                 const y = i * sumWidth + lineWidth;
 
                 ctx.beginPath();
-                ctx.clearRect(x, y, cellSize, cellSize);
+                ctx.clearRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
                 ctx.closePath();
             }
         }
@@ -585,7 +585,7 @@ async function loadGame() {
                 if (cellStateArray[i][j] === 1) {
                     ctx.beginPath();
                     ctx.fillStyle = 'black';
-                    ctx.fillRect(x, y, cellSize, cellSize);
+                    ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
                     ctx.closePath();
                 }
 
