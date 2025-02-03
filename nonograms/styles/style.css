@@ -28,12 +28,19 @@ body {
     gap: 30px;
     position: relative;
     overflow-x: hidden;
-    background-color: rgba(245, 222, 179, 0.7);
     backdrop-filter: blur(5px);
 }
 
 .background.no-scroll {
     overflow-y: hidden;
+}
+
+.background.light {
+    background-color: rgba(245, 222, 179, 0.7);
+}
+
+.background.dark {
+    background-color: rgba(50, 20, 0, 0.8);
 }
 
 .menu {
@@ -50,13 +57,20 @@ body {
     height: 100vh;
     z-index: 10;
     overflow-x: hidden;
-    background-image: url(../images/backgrounds/storks.png);
     background-position: center;
     background-size: cover;
 }
 
 .menu.hidden {
     display: none;
+}
+
+.menu.light {
+    background-image: url(../images/backgrounds/storks-light.png);
+}
+
+.menu.dark {
+    background-image: url(../images/backgrounds/storks-dark.png);
 }
 
 .menu-buttons-container {
@@ -106,21 +120,41 @@ body {
 .level-button {
     font-size: 30px;
     text-transform: capitalize;
-    color: white;
-    background-color: black;
     padding: 10px 20px;
-    border: 5px solid black;
     cursor: pointer;
 }
 
-.level-button:hover {
+.level-button.light {
+    color: white;
+    background-color: black;
+    border: 5px solid black;
+}
+
+.level-button.dark {
+    color: black;
+    background-color: white;
+    border: 5px solid white;
+}
+
+.level-button.light:hover {
     border: 5px double white;
 }
 
-.level-button.active {
+.level-button.dark:hover {
+    border: 5px double black;
+}
+
+.level-button.light.active {
     color: black;
     background-color: white;
     border: 5px solid black;
+    pointer-events: none;
+}
+
+.level-button.dark.active {
+    color: white;
+    background-color: black;
+    border: 5px solid white;
     pointer-events: none;
 }
 
@@ -165,6 +199,9 @@ body {
     position: absolute;
     top: 10px;
     left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .sound-button {
@@ -177,12 +214,50 @@ body {
     border: 2px solid transparent;
 }
 
-.sound-button:hover {
+.sound-button.light:hover {
     border-color: black;
+}
+
+.sound-button.dark:hover {
+    border-color: white;
 }
 
 .sound-image {
     width: 40px;
+}
+
+.sound-image.dark {
+    filter: invert(100%);
+}
+
+.switch-theme-container {
+    border: 2px solid black;
+    width: 100px;
+    overflow: hidden;
+}
+
+.switch-background {
+    display: flex;
+    font-size: 25px;
+    width: 200%;
+    transition: 1s;
+    cursor: pointer;
+}
+
+.switch-light,
+.switch-dark {
+    padding: 5px 10px;
+    width: 50%;
+}
+
+.switch-light {
+    background-color: wheat;
+    color: black;
+}
+
+.switch-dark {
+    background-color: rgb(50, 20, 0);
+    color: white;
 }
 
 .logo {
@@ -198,6 +273,14 @@ body {
 
 .logo.light {
     color: black;
+}
+
+.logo.dark {
+    color: white;
+}
+
+.background .logo {
+    color: white;
 }
 
 .sidebar-button {
@@ -282,6 +365,16 @@ body {
     opacity: 1;
 }
 
+.time-field.light,
+.message-field.light {
+    color: black;
+}
+
+.time-field.dark,
+.message-field.dark {
+    color: white;
+}
+
 .back-to-menu-button {
     display: none;
     height: 0;
@@ -306,16 +399,28 @@ body {
     display: grid;
     grid-template-columns: auto auto;
     grid-template-rows: auto auto;
-    border: 2px solid black;
+    border-width: 2px;
+    border-style: solid;
     padding: 20px;
     text-transform: capitalize;
     font-size: 16px;
     transition: 1s;
-    background-color: white;
 }
 
 .sheet.solved {
     pointer-events: none;
+}
+
+.sheet.light {
+    border-color: black;
+    background-color: white;
+    color: black;
+}
+
+.sheet.dark {
+    border-color: white;
+    background-color: black;
+    color: white;
 }
 
 .clues-top,
@@ -326,20 +431,52 @@ body {
 }
 
 .clues-top {
-    border-left: 3px solid black;
-    border-right: 3px solid black;
-    border-top: 3px solid black;
+    border-left-width: 3px;
+    border-left-style: solid;
+    border-right-width: 3px;
+    border-right-style: solid;
+    border-top-width: 3px;
+    border-top-style: solid;
     grid-column: 2 / 3;
     padding: 0 1px;
+    color: black;
+}
+
+.clues-top.light {
+    border-left-color: black;
+    border-right-color: black;
+    border-top-color: black;
+}
+
+.clues-top.dark {
+    border-left-color: white;
+    border-right-color: white;
+    border-top-color: white;
 }
 
 .clues-left {
-    border-left: 3px solid black;
-    border-top: 3px solid black;
-    border-bottom: 3px solid black;
+    border-left-width: 3px;
+    border-left-style: solid;
+    border-top-width: 3px;
+    border-top-style: solid;
+    border-bottom-width: 3px;
+    border-bottom-style: solid;
     grid-row: 2 / 3;
     flex-direction: column;
     padding: 1px 0;
+    color: black;
+}
+
+.clues-left.light {
+    border-left-color: black;
+    border-top-color: black;
+    border-bottom-color: black;
+}
+
+.clues-left.dark {
+    border-left-color: white;
+    border-top-color: white;
+    border-bottom-color: white;
 }
 
 .clue-column,
@@ -367,10 +504,17 @@ body {
 }
 
 :nth-child(5n of .vertical-separator) {
-    background-color: black;
     width: 3px;
     margin-left: -1px;
     margin-right: -1px;
+}
+
+:nth-child(5n of .vertical-separator.light) {
+    background-color: black;
+}
+
+:nth-child(5n of .vertical-separator.dark) {
+    background-color: white;
 }
 
 .horizontal-separator {
@@ -380,16 +524,32 @@ body {
 }
 
 :nth-child(5n of .horizontal-separator) {
-    background-color: black;
     height: 3px;
     margin-top: -1px;
     margin-bottom: -1px;
 }
 
+:nth-child(5n of .horizontal-separator.light) {
+    background-color: black;
+}
+
+:nth-child(5n of .horizontal-separator.dark) {
+    background-color: white;
+}
+
 .canvas {
-    border: 3px solid black;
+    border-width: 3px;
+    border-style: solid;
     grid-column: 2 / 3;
     grid-row: 2 / 3;
+}
+
+.canvas.light {
+    border-color: black;
+}
+
+.canvas.dark {
+    border-color: white;
 }
 
 

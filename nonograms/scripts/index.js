@@ -38,6 +38,11 @@ const breakPoint = 600;
 
 let soundOn = true;
 
+let theme = 'light';
+
+const themeElementsMenu = ['menu', 'sound-button', 'sound-image', 'logo', 'level-button'];
+const themeElementsGame = ['background', 'logo', 'time-field', 'message-field', 'sheet', 'clues-top', 'clues-left', 'vertical-separator', 'horizontal-separator', 'canvas'];
+
 
 
 // RENDERING PAGE ELEMENTS
@@ -66,6 +71,28 @@ soundImage.src = './images/icons/volume-max.svg';
 soundImage.alt = 'sound on';
 soundImage.classList.add('sound-image');
 soundButton.append(soundImage);
+
+
+const switchThemeContainer = document.createElement('div');
+switchThemeContainer.classList.add('switch-theme-container');
+settingsContainer.append(switchThemeContainer);
+
+
+const switchBackground = document.createElement('div');
+switchBackground.classList.add('switch-background');
+switchThemeContainer.append(switchBackground);
+
+
+const switchLight = document.createElement('div');
+switchLight.classList.add('switch-light');
+switchLight.insertAdjacentText('afterbegin', 'light');
+switchBackground.append(switchLight);
+
+
+const switchDark = document.createElement('div');
+switchDark.classList.add('switch-dark');
+switchDark.insertAdjacentText('afterbegin', 'dark');
+switchBackground.append(switchDark);
 
 
 const menuLogo = document.createElement('div');
@@ -195,6 +222,9 @@ background.append(toMenuButtonMain);
 sheet = document.createElement('div');
 sheet.classList.add('sheet');
 background.append(sheet);
+
+
+applyTheme(themeElementsMenu);
 
 
 
@@ -344,7 +374,7 @@ const mouseClick = async (event) => {
             cellStateArray[indexY][indexX] = 1;
 
             ctx.beginPath();
-            ctx.fillStyle = 'black';
+            theme === 'light' ? ctx.fillStyle = 'black' : ctx.fillStyle = 'white';
             ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
             ctx.closePath();
 
@@ -370,7 +400,7 @@ const mouseClick = async (event) => {
             ctx.moveTo(x + cellSize - 5, y + 5);
             ctx.lineTo(x + 5, y + cellSize - 5);
             ctx.lineWidth = 2;
-            ctx.strokeStyle = 'black';
+            theme === 'light' ? ctx.strokeStyle = 'black' : ctx.strokeStyle = 'white';
             ctx.stroke();
             ctx.closePath();
 
@@ -573,19 +603,20 @@ function renderNonogram() {
         ctx.beginPath();
         ctx.moveTo(i * sumWidth + lineWidth / 2, 0);
         ctx.lineTo(i * sumWidth + lineWidth / 2, canvasSize);
-        ctx.strokeStyle = 'black';
+        theme === 'light' ? ctx.strokeStyle = 'black' : ctx.strokeStyle = 'white';
         ctx.stroke();
         ctx.closePath();
 
         ctx.beginPath();
         ctx.moveTo(0, i * sumWidth + lineWidth / 2);
         ctx.lineTo(canvasSize, i * sumWidth + lineWidth / 2);
-        ctx.strokeStyle = 'black';
+        theme === 'light' ? ctx.strokeStyle = 'black' : ctx.strokeStyle = 'white';
         ctx.stroke();
         ctx.closePath();
     }
 
     changeSize();
+    applyTheme(themeElementsGame);
 
 
     // EVENT LISTENERS
@@ -695,7 +726,7 @@ function drawExistedMarks() {
 
                 if (cellStateArray[i][j] === 1) {
                     ctx.beginPath();
-                    ctx.fillStyle = 'black';
+                    theme === 'light' ? ctx.fillStyle = 'black' : ctx.fillStyle = 'white';
                     ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
                     ctx.closePath();
                 }
@@ -707,7 +738,7 @@ function drawExistedMarks() {
                     ctx.moveTo(x + cellSize - 5, y + 5);
                     ctx.lineTo(x + 5, y + cellSize - 5);
                     ctx.lineWidth = 2;
-                    ctx.strokeStyle = 'black';
+                    theme === 'light' ? ctx.strokeStyle = 'black' : ctx.strokeStyle = 'white';
                     ctx.stroke();
                     ctx.closePath();
                 }
@@ -817,6 +848,57 @@ async function randomGame() {
 }
 
 
+function applyTheme(themeElements) {
+    if (theme == 'light') {
+        for (let elementName of themeElements) {
+            const elements = document.querySelectorAll(`.${elementName}`);
+            for (let elem of elements) {
+                elem.classList.remove('dark');
+                elem.classList.add('light');
+            }
+        }
+    } else {
+        for (let elementName of themeElements) {
+            const elements = document.querySelectorAll(`.${elementName}`);
+            for (let elem of elements) {
+                elem.classList.remove('light');
+                elem.classList.add('dark');
+            }
+        }
+    }
+    
+}
+
+
+function switchTheme() {
+    if (theme === 'light') {
+        switchBackground.style.transform = 'translateX(-50%)';
+        
+        for (let elementName of themeElementsMenu) {
+            const elements = document.querySelectorAll(`.${elementName}`);
+            for (let elem of elements) {
+                elem.classList.remove('light');
+                elem.classList.add('dark');
+            }
+        }
+
+        theme = 'dark';
+    } else {
+        switchBackground.style.transform = 'translateX(0%)';
+
+        for (let elementName of themeElementsMenu) {
+            const elements = document.querySelectorAll(`.${elementName}`);
+            for (let elem of elements) {
+                elem.classList.remove('dark');
+                elem.classList.add('light');
+            }
+        }
+
+        theme = 'light';
+    }
+}
+
+
 
 // EVENT LISTENERS
 sideBarButton.addEventListener('click', () => {
@@ -869,3 +951,5 @@ soundButton.addEventListener('click', async () => {
         await playSound('fill');
     }
 });
+
+switchBackground.addEventListener('click', switchTheme);
