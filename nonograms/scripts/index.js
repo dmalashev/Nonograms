@@ -289,8 +289,25 @@ const mouseClick = async (event) => {
     }
 
 
-    const indexX = Math.floor((event.pageX - event.target.offsetLeft + background.scrollLeft) / sumWidth);
-    const indexY = Math.floor((event.pageY - event.target.offsetTop + background.scrollTop) / sumWidth);
+    let indexX = Math.floor((event.pageX - event.target.offsetLeft + background.scrollLeft) / sumWidth);
+    let indexY = Math.floor((event.pageY - event.target.offsetTop + background.scrollTop) / sumWidth);
+
+    if (indexX < 0) {
+        indexX = 0;
+    }
+
+    if (indexX >= cellsQuantity) {
+        indexX = cellsQuantity - 1;
+    }
+
+    if (indexY < 0) {
+        indexY = 0;
+    }
+
+    if (indexY >= cellsQuantity) {
+        indexY = cellsQuantity - 1;
+    }
+
 
     const x = indexX * sumWidth + lineWidth;
     const y = indexY * sumWidth + lineWidth;
