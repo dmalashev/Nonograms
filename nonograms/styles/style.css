@@ -183,6 +183,7 @@ body {
     padding: 5px 10px;
     border: 2px solid black;
     position: relative;
+    cursor: pointer;
 }
 
 .sidebar-button:hover {
