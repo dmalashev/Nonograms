@@ -144,7 +144,7 @@ makeLevelButtons('easy (5x5)', 'easy');
 makeLevelButtons('medium (10x10)', 'medium');
 makeLevelButtons('hard (15x15)', 'hard');
 
-levelButtons[0].classList.add('active');
+levelButtons[1].classList.add('active');
 
 
 const menuButtonsContainer = document.createElement('div');
@@ -159,7 +159,7 @@ if (window.localStorage.getItem('NONO_savedGame') === null) {
 }
 
 
-getNonoList();
+getNonoList(5);
 
 
 const header = document.createElement('header');
