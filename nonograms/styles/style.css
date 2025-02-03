@@ -240,6 +240,26 @@
     opacity: 1;
 }
 
+.back-to-menu-button {
+    display: none;
+    height: 0;
+    visibility: hidden;
+    opacity: 0;
+    padding: 0;
+    transition: 1s;
+}
+
+.back-to-menu-button.active {
+    display: block;
+}
+
+.back-to-menu-button.visible {
+    height: auto;
+    visibility: visible;
+    opacity: 1;
+    padding: 10px 20px;
+}
+
 .sheet {
     display: grid;
     grid-template-columns: auto auto;

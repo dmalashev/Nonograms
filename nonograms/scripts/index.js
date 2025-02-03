@@ -154,10 +154,10 @@ restartButton.insertAdjacentText('afterbegin', 'Restart');
 sideBarContainer.append(restartButton);
 
 
-const toMenuButton = document.createElement('button');
-toMenuButton.classList.add('sidebar-item');
-toMenuButton.insertAdjacentText('afterbegin', 'Back to Menu');
-sideBarContainer.append(toMenuButton);
+const toMenuButtonSide = document.createElement('button');
+toMenuButtonSide.classList.add('sidebar-item');
+toMenuButtonSide.insertAdjacentText('afterbegin', 'Back to Menu');
+sideBarContainer.append(toMenuButtonSide);
 
 
 const timeField = document.createElement('div');
@@ -169,6 +169,12 @@ background.append(timeField);
 const messageField = document.createElement('div');
 messageField.classList.add('message-field');
 background.append(messageField);
+
+const toMenuButtonMain = document.createElement('button');
+toMenuButtonMain.classList.add('sidebar-item');
+toMenuButtonMain.classList.add('back-to-menu-button');
+toMenuButtonMain.insertAdjacentText('afterbegin', 'Back to Menu');
+background.append(toMenuButtonMain);
 
 sheet = document.createElement('div');
 sheet.classList.add('sheet');
@@ -375,6 +381,9 @@ const mouseClick = async (event) => {
             window.localStorage.removeItem('NONO_savedGame');
             continueButton.classList.add('hidden');
         }
+
+        toMenuButtonMain.classList.add('active');
+        setTimeout(() => toMenuButtonMain.classList.add('visible'), 3000);
     }
 }
 
@@ -784,13 +793,15 @@ sideBarButton.addEventListener('click', () => {
 saveButton.addEventListener('click', saveGame);
 
 restartButton.addEventListener('click', restartNono);
-toMenuButton.addEventListener('click', () => {
+toMenuButtonSide.addEventListener('click', () => {
     menu.classList.remove('hidden');
     sideBarContainer.classList.add('hidden');
     messageField.classList.remove('visible');
     isGameOn = false;
     sideBarButton.classList.remove('active');
     background.classList.remove('no-scroll');
+    toMenuButtonMain.classList.remove('visible');
+    toMenuButtonMain.classList.remove('active');
 })
 
 continueButton.addEventListener('click', loadGame);
@@ -798,3 +809,14 @@ continueButton.addEventListener('click', loadGame);
 window.addEventListener('resize', resizeSheet);
 
 randomGameButton.addEventListener('click', randomGame);
+
+toMenuButtonMain.addEventListener('click', () => {
+    menu.classList.remove('hidden');
+    sideBarContainer.classList.add('hidden');
+    messageField.classList.remove('visible');
+    isGameOn = false;
+    sideBarButton.classList.remove('active');
+    background.classList.remove('no-scroll');
+    toMenuButtonMain.classList.remove('visible');
+    toMenuButtonMain.classList.remove('active');
+});
