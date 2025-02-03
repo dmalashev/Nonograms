@@ -36,6 +36,8 @@ let cluesLeftContainer;
 
 const breakPoint = 600;
 
+let soundOn = true;
+
 
 
 // RENDERING PAGE ELEMENTS
@@ -47,6 +49,23 @@ document.body.append(background);
 const menu = document.createElement('div');
 menu.classList.add('menu');
 document.body.append(menu);
+
+
+const settingsContainer = document.createElement('div');
+settingsContainer.classList.add('settings-container');
+menu.append(settingsContainer);
+
+
+const soundButton = document.createElement('button');
+soundButton.classList.add('sound-button');
+settingsContainer.append(soundButton);
+
+
+const soundImage = document.createElement('img');
+soundImage.src = './images/icons/volume-max.svg';
+soundImage.alt = 'sound on';
+soundImage.classList.add('sound-image');
+soundButton.append(soundImage);
 
 
 const menuLogo = document.createElement('div');
@@ -616,8 +635,10 @@ function updateTimeField() {
 
 
 async function playSound(soundName) {
-    sound.src = `./sounds/${soundName}.mp3`;
-    await sound.play();
+    if (soundOn) {
+        sound.src = `./sounds/${soundName}.mp3`;
+        await sound.play();
+    }
 }
 
 
@@ -833,4 +854,18 @@ toMenuButtonMain.addEventListener('click', () => {
     background.classList.remove('no-scroll');
     toMenuButtonMain.classList.remove('visible');
     toMenuButtonMain.classList.remove('active');
+});
+
+soundButton.addEventListener('click', async () => {
+    if (soundOn) {
+        soundImage.src = './images/icons/volume-off.svg';
+        soundImage.alt = 'sound off';
+        soundOn = false;
+        
+    } else {
+        soundImage.src = './images/icons/volume-max.svg';
+        soundImage.alt = 'sound on';
+        soundOn = true;
+        await playSound('fill');
+    }
 });
