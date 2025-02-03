@@ -1,22 +1,19 @@
 // DECLARING VARIABLES
-let cellSize = 50;
+let cellSize;
 const lineWidth = 1;
 const lineWidthBold = 3;
-let cellsQuantity = 5;
+let cellsQuantity;
 
-let canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
-let sumWidth = cellSize + lineWidth;
+let canvasSize;
+let sumWidth;
 
-let cellStateArray = new Array(cellsQuantity);
-for (let i = 0; i < cellStateArray.length; i++) {
-    cellStateArray[i] = new Array(cellsQuantity).fill(0);
-}
+let cellStateArray ;
 
-let cluesTop = [[3, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 3]];
-let cluesLeft = [[5], [1], [5], [1], [5]];
+let cluesTop;
+let cluesLeft;
 
-let isSolvedTop = new Array(cellsQuantity).fill(false);
-let isSolvedLeft = new Array(cellsQuantity).fill(false);
+let isSolvedTop;
+let isSolvedLeft;
 
 let nonoName;
 
