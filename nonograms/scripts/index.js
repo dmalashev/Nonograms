@@ -66,6 +66,17 @@ continueButton.insertAdjacentText('afterbegin', 'Continue saved game');
 menu.append(continueButton);
 
 
+const randomGameButton = document.createElement('button');
+randomGameButton.classList.add('select-button');
+randomGameButton.insertAdjacentText('afterbegin', 'Random game');   
+menu.append(randomGameButton);
+
+
+const separateLine = document.createElement('hr');
+separateLine.classList.add('separate-line');
+menu.append(separateLine);
+
+
 const levelButtonsContainer = document.createElement('div');
 levelButtonsContainer.classList.add('level-buttons-container');
 menu.append(levelButtonsContainer);
@@ -752,6 +763,16 @@ function resizeSheet() {
 }
 
 
+async function randomGame() {
+    const nonograms = await getNonograms();
+
+    const randomIndex = Math.floor(Math.random() * nonograms.length);
+    const randomName = nonograms[randomIndex].name;;
+
+    await selectNono(randomName);
+}
+
+
 
 // EVENT LISTENERS
 sideBarButton.addEventListener('click', () => {
@@ -775,3 +796,5 @@ toMenuButton.addEventListener('click', () => {
 continueButton.addEventListener('click', loadGame);
 
 window.addEventListener('resize', resizeSheet);
+
+randomGameButton.addEventListener('click', randomGame);

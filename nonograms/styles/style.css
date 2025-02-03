@@ -66,6 +66,15 @@
     background-color: color-mix(in oklab, wheat 83%, black 17%);
 }
 
+.menu > .select-button {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.separate-line {
+    width: 80%;
+}
+
 .level-buttons-container {
     display: flex;
     gap: 5px;
