@@ -12,7 +12,7 @@
 
 body {
     font-family: "Arigatou Gozaimasu", Arial, Helvetica, sans-serif;
-    background-image: url(../images/wave.jpg);
+    background-image: url(../images/backgrounds/wave.jpg);
     background-position: center;
     background-size: cover;
 }
@@ -50,7 +50,7 @@ body {
     height: 100vh;
     z-index: 10;
     overflow-x: hidden;
-    background-image: url(../images/storks.png);
+    background-image: url(../images/backgrounds/storks.png);
     background-position: center;
     background-size: cover;
 }
