@@ -1,3 +1,22 @@
+@font-face {
+    font-family: "Osake";
+    src: url(../fonts/Osake/Osake.ttf) format(truetype),
+    url(../fonts/Osake/Osake.otf) format(opentype);
+}
+
+@font-face {
+    font-family: "Arigatou Gozaimasu";
+    src: url(../fonts/ArigatouGozaimasu/ArigatouGozaimasu.ttf) format(truetype),
+    url(../fonts/ArigatouGozaimasu/ArigatouGozaimasu.otf) format(opentype);
+}
+
+body {
+    font-family: "Arigatou Gozaimasu", Arial, Helvetica, sans-serif;
+    background-image: url(../images/wave.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
 .background {
     width: 100vw;
     height: 100vh;
@@ -9,6 +28,8 @@
     gap: 30px;
     position: relative;
     overflow-x: hidden;
+    background-color: rgba(245, 222, 179, 0.7);
+    backdrop-filter: blur(5px);
 }
 
 .background.no-scroll {
@@ -29,6 +50,9 @@
     height: 100vh;
     z-index: 10;
     overflow-x: hidden;
+    background-image: url(../images/storks.png);
+    background-position: center;
+    background-size: cover;
 }
 
 .menu.hidden {
@@ -68,7 +92,6 @@
 
 .menu > .select-button {
     font-size: 30px;
-    font-weight: bold;
 }
 
 .separate-line {
@@ -81,7 +104,6 @@
 }
 
 .level-button {
-    font-weight: bold;
     font-size: 30px;
     text-transform: capitalize;
     color: white;
@@ -104,12 +126,10 @@
 
 .button-name {
     font-size: 30px;
-    font-weight: bold;
 }
 
 .continue-button {
     font-size: 30px;
-    font-weight: bold;
     background-color: rgb(250, 200, 100);
     grid-column: 1 / 4;
     grid-row: 1 / 2;
@@ -142,11 +162,11 @@
 }
 
 .logo {
+    font-family: "Osake", Arial, Helvetica, sans-serif;
     color: white;
-    font-weight: bold;
     font-size: 50px;
     position: absolute;
-    top: 0;
+    top: 10px;
     left: 50%;
     transform: translateX(-50%);
     pointer-events: none;
@@ -191,7 +211,6 @@
     background-color: wheat;
     padding: 10px 20px;
     font-size: 30px;
-    font-weight: bold;
     border: 1px solid black;
     cursor: pointer;
 }
@@ -210,7 +229,6 @@
 }
 
 .time-field {
-    font-weight: bold;
     font-size: 40px;
     height: 50px;
     visibility: visible;
@@ -225,7 +243,6 @@
 }
 
 .message-field {
-    font-weight: bold;
     font-size: 40px;
     height: 0px;
     text-align: center;
@@ -267,9 +284,9 @@
     border: 2px solid black;
     padding: 20px;
     text-transform: capitalize;
-    font-weight: bold;
     font-size: 16px;
     transition: 1s;
+    background-color: white;
 }
 
 .sheet.solved {
@@ -281,7 +298,6 @@
     background-color: wheat;
     display: flex;
     justify-content: space-around;
-    font-weight: bold;
 }
 
 .clues-top {
