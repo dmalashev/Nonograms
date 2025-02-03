@@ -205,7 +205,7 @@ body {
 }
 
 .sidebar-container.hidden {
-    right: -100%;
+    transform: translateX(100%);
 }
 
 .sidebar-item {
