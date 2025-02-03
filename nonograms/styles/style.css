@@ -110,6 +110,7 @@ body {
 
 .separate-line {
     width: 80%;
+    visibility: hidden;
 }
 
 .level-buttons-container {
