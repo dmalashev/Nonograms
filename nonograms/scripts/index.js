@@ -156,7 +156,7 @@ sideBarContainer.append(restartButton);
 
 const toMenuButtonSide = document.createElement('button');
 toMenuButtonSide.classList.add('sidebar-item');
-toMenuButtonSide.insertAdjacentText('afterbegin', 'Back to Menu');
+toMenuButtonSide.insertAdjacentText('afterbegin', 'Back to Main Menu');
 sideBarContainer.append(toMenuButtonSide);
 
 
@@ -173,7 +173,7 @@ background.append(messageField);
 const toMenuButtonMain = document.createElement('button');
 toMenuButtonMain.classList.add('sidebar-item');
 toMenuButtonMain.classList.add('back-to-menu-button');
-toMenuButtonMain.insertAdjacentText('afterbegin', 'Back to Menu');
+toMenuButtonMain.insertAdjacentText('afterbegin', 'Back to Main Menu');
 background.append(toMenuButtonMain);
 
 sheet = document.createElement('div');
