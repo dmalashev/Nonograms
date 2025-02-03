@@ -7,7 +7,7 @@ let cellsQuantity;
 let canvasSize;
 let sumWidth;
 
-let cellStateArray ;
+let cellStateArray;
 
 let cluesTop;
 let cluesLeft;
@@ -461,13 +461,13 @@ async function getNonograms() {
 async function getNonoList(size) {
     const nonograms = await getNonograms();
     
-    for (let nono of nonograms){
+    for (let nono of nonograms) {
         if (nono.size === size || size === undefined) {
             const selectButton = document.createElement('button');
             selectButton.classList.add('select-button');
             selectButton.id = nono.name;
     
-            buttonName = document.createElement('span');
+            const buttonName = document.createElement('span');
             buttonName.classList.add('button-name');
             buttonName.insertAdjacentText('afterbegin', nono.name);
             selectButton.append(buttonName);
@@ -621,7 +621,7 @@ function renderNonogram() {
 
     // EVENT LISTENERS
     canvas.addEventListener('mousedown', mouseClick);
-    canvas.addEventListener('contextmenu', (event) => event.preventDefault())
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault());
 }
 
 
@@ -833,7 +833,7 @@ function resizeSheet() {
         sideBarButton.innerHTML = '';
     } else {
         sideBarButton.innerHTML = '';
-        sideBarButton.insertAdjacentText('afterbegin', 'Menu')
+        sideBarButton.insertAdjacentText('afterbegin', 'Menu');
     }
 }
 
@@ -919,7 +919,7 @@ toMenuButtonSide.addEventListener('click', () => {
     background.classList.remove('no-scroll');
     toMenuButtonMain.classList.remove('visible');
     toMenuButtonMain.classList.remove('active');
-})
+});
 
 continueButton.addEventListener('click', loadGame);
 
