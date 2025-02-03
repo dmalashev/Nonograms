@@ -1,5 +1,5 @@
 // DECLARING VARIABLES
-const cellSize = 50;
+let cellSize = 50;
 const lineWidth = 1;
 const lineWidthBold = 3;
 let cellsQuantity = 5;
@@ -31,6 +31,13 @@ let isGameOn = false;
 const sound = new Audio();
 
 let isSave = false;
+
+const sheetSizes = [];
+
+let cluesTopContainer;
+let cluesLeftContainer;
+
+const breakPoint = 600;
 
 
 
@@ -114,7 +121,7 @@ header.append(logo);
 
 const sideBarButton = document.createElement('button');
 sideBarButton.classList.add('sidebar-button');
-sideBarButton.insertAdjacentText('afterbegin', 'Menu');
+if (window.innerWidth > breakPoint) sideBarButton.insertAdjacentText('afterbegin', 'Menu');
 header.append(sideBarButton);
 
 
@@ -160,6 +167,8 @@ background.append(sheet);
 
 // FUNCTIONS
 function updateVars(size, name, cluesTopArr, cluesLeftArr) {
+    cellSize = 50;
+
     cellsQuantity = size;
 
     nonoName = name;
@@ -266,8 +275,8 @@ const mouseClick = async (event) => {
     }
 
 
-    const indexX = Math.floor((event.pageX - event.target.offsetLeft) / sumWidth);
-    const indexY = Math.floor((event.pageY - event.target.offsetTop) / sumWidth);
+    const indexX = Math.floor((event.pageX - event.target.offsetLeft + background.scrollLeft) / sumWidth);
+    const indexY = Math.floor((event.pageY - event.target.offsetTop + background.scrollTop) / sumWidth);
 
     const x = indexX * sumWidth + lineWidth;
     const y = indexY * sumWidth + lineWidth;
@@ -307,9 +316,9 @@ const mouseClick = async (event) => {
 
             ctx.beginPath();
             ctx.moveTo(x + 5, y + 5);
-            ctx.lineTo(x + 50 - 5, y + 50 - 5);
-            ctx.moveTo(x + 50 - 5, y + 5);
-            ctx.lineTo(x + 5, y + 50 - 5);
+            ctx.lineTo(x + cellSize - 5, y + cellSize - 5);
+            ctx.moveTo(x + cellSize - 5, y + 5);
+            ctx.lineTo(x + 5, y + cellSize - 5);
             ctx.lineWidth = 2;
             ctx.strokeStyle = 'black';
             ctx.stroke();
@@ -424,8 +433,9 @@ async function selectNono(nonoName) {
 
 
 function renderNonogram() {
-    const cluesTopContainer = document.createElement('div');
+    cluesTopContainer = document.createElement('div');
     cluesTopContainer.classList.add('clues-top');
+    cluesTopContainer.classList.add(`clues-top-${cellSize}`);
     sheet.append(cluesTopContainer);
     
     for (let cluesColumn of cluesTop) {
@@ -448,8 +458,9 @@ function renderNonogram() {
     }
     
     
-    const cluesLeftContainer = document.createElement('div');
+    cluesLeftContainer = document.createElement('div');
     cluesLeftContainer.classList.add('clues-left');
+    cluesLeftContainer.classList.add(`clues-left-${cellSize}`);
     sheet.append(cluesLeftContainer);
     
     for (let cluesRow of cluesLeft) {
@@ -520,6 +531,8 @@ function renderNonogram() {
         ctx.stroke();
         ctx.closePath();
     }
+
+    changeSize();
 
 
     // EVENT LISTENERS
@@ -606,6 +619,19 @@ async function loadGame() {
 
     cellStateArray = gameData.cellStateArray;
 
+    drawExistedMarks();
+
+    const durationSec = Math.floor(gameData.time / 1000);
+    const durationMillSec = Math.floor((gameData.time - durationSec * 1000) / 10);
+    timeField.innerHTML = `Time: ${durationSec.toString().padStart(2, '0')}:${durationMillSec.toString().padStart(2, '0')}`;
+
+    initialTime = gameData.time;
+
+    isSave = true;
+}
+
+
+function drawExistedMarks() {
     for (let i = 0; i < cellsQuantity; i++) {
         for (let j = 0; j < cellsQuantity; j++) {
             if (cellStateArray[i][j] !== 0) {
@@ -622,9 +648,9 @@ async function loadGame() {
                 if (cellStateArray[i][j] === -1) {
                     ctx.beginPath();
                     ctx.moveTo(x + 5, y + 5);
-                    ctx.lineTo(x + 50 - 5, y + 50 - 5);
-                    ctx.moveTo(x + 50 - 5, y + 5);
-                    ctx.lineTo(x + 5, y + 50 - 5);
+                    ctx.lineTo(x + cellSize - 5, y + cellSize - 5);
+                    ctx.moveTo(x + cellSize - 5, y + 5);
+                    ctx.lineTo(x + 5, y + cellSize - 5);
                     ctx.lineWidth = 2;
                     ctx.strokeStyle = 'black';
                     ctx.stroke();
@@ -636,14 +662,6 @@ async function loadGame() {
             }
         }
     }
-
-    const durationSec = Math.floor(gameData.time / 1000);
-    const durationMillSec = Math.floor((gameData.time - durationSec * 1000) / 10);
-    timeField.innerHTML = `Time: ${durationSec.toString().padStart(2, '0')}:${durationMillSec.toString().padStart(2, '0')}`;
-
-    initialTime = gameData.time;
-
-    isSave = true;
 }
 
 
@@ -676,10 +694,70 @@ function selectLevel(event) {
 }
 
 
+function changeSize() {
+    if (window.innerWidth < sheet.offsetWidth && cellSize > 20) {
+        cluesTopContainer.classList.remove(`clues-top-${cellSize}`);
+        cluesLeftContainer.classList.remove(`clues-left-${cellSize}`);
+
+        sheetSizes.push(sheet.offsetWidth);
+
+        cellSize -= 10;
+        canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
+        sumWidth = cellSize + lineWidth;
+
+        sheet.innerHTML = '';
+        renderNonogram();
+    }
+}
+
+
+function resizeSheet() {
+    if (window.innerWidth > sheetSizes[sheetSizes.length - 1]) {
+        cluesTopContainer.classList.remove(`clues-top-${cellSize}`);
+        cluesLeftContainer.classList.remove(`clues-left-${cellSize}`);
+
+        sheetSizes.pop();
+
+        cellSize += 10;
+        canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
+        sumWidth = cellSize + lineWidth;
+
+        sheet.innerHTML = '';
+        renderNonogram();
+        drawExistedMarks();
+    }
+
+    if (window.innerWidth < sheet.offsetWidth && cellSize > 20) {
+        cluesTopContainer.classList.remove(`clues-top-${cellSize}`);
+        cluesLeftContainer.classList.remove(`clues-left-${cellSize}`);
+
+        sheetSizes.push(sheet.offsetWidth);
+
+        cellSize -= 10;
+        canvasSize = (cellSize * cellsQuantity) + (lineWidth * (cellsQuantity + 1));
+        sumWidth = cellSize + lineWidth;
+
+        sheet.innerHTML = '';
+        renderNonogram();
+        drawExistedMarks();
+    }
+
+
+    if (window.innerWidth <= breakPoint) {
+        sideBarButton.innerHTML = '';
+    } else {
+        sideBarButton.innerHTML = '';
+        sideBarButton.insertAdjacentText('afterbegin', 'Menu')
+    }
+}
+
+
 
 // EVENT LISTENERS
 sideBarButton.addEventListener('click', () => {
     sideBarContainer.classList.toggle('hidden');
+    sideBarButton.classList.toggle('active');
+    background.classList.toggle('no-scroll');
 });
 
 saveButton.addEventListener('click', saveGame);
@@ -690,6 +768,10 @@ toMenuButton.addEventListener('click', () => {
     sideBarContainer.classList.add('hidden');
     messageField.classList.remove('visible');
     isGameOn = false;
+    sideBarButton.classList.remove('active');
+    background.classList.remove('no-scroll');
 })
 
 continueButton.addEventListener('click', loadGame);
+
+window.addEventListener('resize', resizeSheet);
