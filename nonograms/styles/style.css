@@ -205,7 +205,8 @@ body {
     gap: 15px;
 }
 
-.sound-button {
+.sound-button,
+.settings-button {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -216,19 +217,30 @@ body {
     cursor: pointer;
 }
 
-.sound-button.light:hover {
+.sound-button.light:hover,
+.settings-button.light:hover {
     border-color: black;
 }
 
-.sound-button.dark:hover {
+.sound-button.dark:hover,
+.settings-button.dark:hover {
     border-color: white;
 }
 
-.sound-image {
+.settings-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: none;
+}
+
+.sound-image,
+.settings-image {
     width: 40px;
 }
 
-.sound-image.dark {
+.sound-image.dark,
+.settings-image.dark {
     filter: invert(100%);
 }
 
@@ -570,6 +582,30 @@ body {
     .level-button {
         font-size: 16px;
         padding: 5px 10px;
+    }
+
+    .settings-button {
+        display: flex;
+    }
+
+    .settings-image:hover {
+        transform: rotate(90deg);
+        transition: 0.5s;
+    }
+
+    .settings-container {
+        top: 60px;
+        left: 10px;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 10px;
+        flex-direction: column;
+        align-items: baseline;
+        transition: 0.3s;
+    }
+
+    .settings-container.hidden {
+        visibility: hidden;
+        opacity: 0;
     }
 }
 

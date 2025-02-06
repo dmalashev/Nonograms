@@ -40,7 +40,7 @@ let soundOn = true;
 
 let theme = 'light';
 
-const themeElementsMenu = ['menu', 'sound-button', 'sound-image', 'logo', 'level-button'];
+const themeElementsMenu = ['menu', 'sound-button', 'settings-button', 'sound-image', 'settings-image', 'logo', 'level-button'];
 const themeElementsGame = ['background', 'logo', 'time-field', 'message-field', 'sheet', 'clues-top', 'clues-left', 'vertical-separator', 'horizontal-separator', 'canvas'];
 
 
@@ -56,8 +56,21 @@ menu.classList.add('menu');
 document.body.append(menu);
 
 
+const settingsButton = document.createElement('button');
+settingsButton.classList.add('settings-button');
+menu.append(settingsButton);
+
+
+const settingsImage = document.createElement('img');
+settingsImage.src = './images/icons/settings.svg';
+settingsImage.alt = 'settings';
+settingsImage.classList.add('settings-image');
+settingsButton.append(settingsImage);
+
+
 const settingsContainer = document.createElement('div');
 settingsContainer.classList.add('settings-container');
+settingsContainer.classList.add('hidden');
 menu.append(settingsContainer);
 
 
@@ -953,3 +966,7 @@ soundButton.addEventListener('click', async () => {
 });
 
 switchBackground.addEventListener('click', switchTheme);
+
+settingsButton.addEventListener('click', () => {
+    settingsContainer.classList.toggle('hidden');
+});
